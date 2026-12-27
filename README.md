@@ -8,7 +8,7 @@ Duelos 1v1 de redação ENEM com correção por IA: dois alunos, mesmo tema, tim
 ```mermaid
 flowchart TB
     Browser["2 navegadores<br/>(front vanilla em static/)"] -->|REST + polling| API["Spring Boot 3.3<br/>monolito modular"]
-    Browser -.->|STOMP /ws (dica)| API
+    Browser -. STOMP /ws .-> API
     API --> PG[("Postgres + Flyway<br/>fonte da verdade")]
     API --> RD[("Redis<br/>fila de matchmaking")]
     W["Worker de correção<br/>SKIP LOCKED"] --> PG

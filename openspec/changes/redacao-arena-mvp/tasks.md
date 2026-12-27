@@ -21,7 +21,7 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 - [x] 3.1 `PATCH draft` com salvamento do rascunho e contagem de linhas no servidor; verificação: IT persiste rascunho e snapshot após reconexão mostra o mesmo texto
 - [x] 3.2 Snapshot `GET /api/duels/{id}` completo e suficiente para reconstruir o estado sem eventos WS; verificação: teste do snapshot em cada estado da partida
 - [x] 3.3 Eventos STOMP por duelo (`DuelMatched`, `OpponentSubmitted`, `CorrectionStarted`, `DuelFinished`, `DuelCancelled`); verificação: IT com dois clientes WS recebe a sequência esperada sem vazar texto/nota antes da hora
-- [ ] 3.4 Front mínimo: lobby de sala, editor com timer e tela de resultado; verificação: roteiro manual em dois navegadores completa um duelo só com rascunhos (correção mockada)
+- [x] 3.4 Front mínimo: lobby de sala, editor com timer e tela de resultado; verificação: roteiro manual em dois navegadores completa um duelo só com rascunhos (correção mockada)
 
 ## 4. Correção por IA (`correcao-ia`)
 
@@ -35,7 +35,7 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 
 - [x] 5.1 Serviço de ELO global (`K=24`) e por critério (`K=8`), inicial 1200 e provisório nas 5 primeiras; verificação: testes unitários de vitória do azarão, empate, anulação e critério independente
 - [x] 5.2 Aplicação transacional do ELO ao finalizar a partida com snapshot em `elo_historico`, ignorando `ERROR`/`CANCELLED`/suspeitas; verificação: IT confere antes/depois e a ausência de mudança nos caminhos inválidos
-- [ ] 5.3 Histórico do jogador e `GET /api/leaderboard?modalidade=`; verificação: IT lista partidas com deltas e o ranking respeita a marcação provisória
+- [x] 5.3 Histórico do jogador e `GET /api/leaderboard?modalidade=`; verificação: IT lista partidas com deltas e o ranking respeita a marcação provisória
 - [x] 5.4 Anti-cópia v1 por Jaccard de 5-grams entre os textos do duelo, marcando suspeita sem mexer em rating; verificação: testes unitários com textos idênticos, parecidos e distintos
 
 ## 6. Matchmaking (`pareamento`)
@@ -46,9 +46,9 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 
 ## 7. Fechamento do MVP
 
-- [ ] 7.1 Métricas (fila, latência de correção por provedor, duelos/min) e logs correlacionados por partida; verificação: `/actuator/metrics` expõe as séries após um duelo completo
-- [ ] 7.2 CI com build+testes (Testcontainers) e `docker compose` de demo; verificação: pipeline verde e `docker compose up` do zero reproduz a demo
-- [ ] 7.3 README com diagrama, roteiro de demo em dois navegadores (incluindo queda de conexão) e bullets de CV derivados do que foi entregue; verificação: roteiro executado do zero seguindo só o README
+- [x] 7.1 Métricas (fila, latência de correção por provedor, duelos/min) e logs correlacionados por partida; verificação: `/actuator/metrics` expõe as séries após um duelo completo
+- [x] 7.2 CI com build+testes (Testcontainers) e `docker compose` de demo; verificação: pipeline verde e `docker compose up` do zero reproduz a demo
+- [x] 7.3 README com diagrama, roteiro de demo em dois navegadores (incluindo queda de conexão) e bullets de CV derivados do que foi entregue; verificação: roteiro executado do zero seguindo só o README
 
 ## Workflow follow-up
 

@@ -942,7 +942,7 @@ async function autosaveDraft() {
 }
 
 function idempotencyKey(partidaId) {
-  const key = 'ra_idem_' + partidaId;
+  const key = 'ra_idem_' + partidaId + '_' + (state.jogadorId || 'anon');
   let value = localStorage.getItem(key);
   if (!value) {
     value = uuid();
@@ -1122,7 +1122,7 @@ function buildResultCard(r, snap) {
   const head = el('div', 'result-head');
   head.appendChild(el('div', 'result-title', nickname + (isMe ? ' (você)' : '')));
   head.appendChild(el('div', 'result-score',
-    fmtNum(r.total) + ' / ' + fmtNum(r.totalMaximo) + ' pontos · ' + fmtNum(r.percentual) + '%'));
+    fmtNum(r.total) + ' / ' + fmtNum(r.totalMaximo) + ' pontos · ' + fmtNum(r.percentual * 100) + '%'));
   card.appendChild(head);
 
   const meta = [];

@@ -19,6 +19,7 @@ spring:
 
 server:
   port: ${PORT:8080}
+  max-http-request-header-size: ${MAX_HTTP_REQUEST_HEADER_SIZE:64KB}
 
 management:
   endpoints:

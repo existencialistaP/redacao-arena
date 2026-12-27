@@ -11,15 +11,15 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 
 ## 2. Identidade e sala privada (duelo)
 
-- [ ] 2.1 Criar jogador por nickname com token de dispositivo (hash no banco) e resolução do jogador atual nas requests; verificação: IT cria jogador, rejeita nickname duplicado ignorando caixa, e identifica o mesmo jogador numa segunda request (pressupõe D1 — reverter aqui se o autor preferir JWT)
-- [ ] 2.2 Criar sala privada com código único e entrada do segundo jogador; verificação: IT do ciclo criar→entrar→cheia rejeita terceiro e código inválido
-- [ ] 2.3 Sorteio de tema/gênero ao fechar a dupla e máquina de estados da partida (`WAITING_OPPONENT`, `WRITING`, …); verificação: testes da máquina de estados incluindo abandono→`CANCELLED` sem efeito em rating
-- [ ] 2.4 Timer do servidor com deadline persistido, expiração por scheduler e rejeição de submit fora do prazo (+2s); verificação: teste com relógio controlado cobre prazo estourando e submit atrasado usando rascunho salvo
+- [x] 2.1 Criar jogador por nickname com token de dispositivo (hash no banco) e resolução do jogador atual nas requests; verificação: IT cria jogador, rejeita nickname duplicado ignorando caixa, e identifica o mesmo jogador numa segunda request (pressupõe D1 — reverter aqui se o autor preferir JWT)
+- [x] 2.2 Criar sala privada com código único e entrada do segundo jogador; verificação: IT do ciclo criar→entrar→cheia rejeita terceiro e código inválido
+- [x] 2.3 Sorteio de tema/gênero ao fechar a dupla e máquina de estados da partida (`WAITING_OPPONENT`, `WRITING`, …); verificação: testes da máquina de estados incluindo abandono→`CANCELLED` sem efeito em rating
+- [x] 2.4 Timer do servidor com deadline persistido, expiração por scheduler e rejeição de submit fora do prazo (+2s); verificação: teste com relógio controlado cobre prazo estourando e submit atrasado usando rascunho salvo
 
 ## 3. Escrita, rascunho e tempo real
 
-- [ ] 3.1 `PATCH draft` com salvamento do rascunho e contagem de linhas no servidor; verificação: IT persiste rascunho e snapshot após reconexão mostra o mesmo texto
-- [ ] 3.2 Snapshot `GET /api/duels/{id}` completo e suficiente para reconstruir o estado sem eventos WS; verificação: teste do snapshot em cada estado da partida
+- [x] 3.1 `PATCH draft` com salvamento do rascunho e contagem de linhas no servidor; verificação: IT persiste rascunho e snapshot após reconexão mostra o mesmo texto
+- [x] 3.2 Snapshot `GET /api/duels/{id}` completo e suficiente para reconstruir o estado sem eventos WS; verificação: teste do snapshot em cada estado da partida
 - [ ] 3.3 Eventos STOMP por duelo (`DuelMatched`, `OpponentSubmitted`, `CorrectionStarted`, `DuelFinished`, `DuelCancelled`); verificação: IT com dois clientes WS recebe a sequência esperada sem vazar texto/nota antes da hora
 - [ ] 3.4 Front mínimo: lobby de sala, editor com timer e tela de resultado; verificação: roteiro manual em dois navegadores completa um duelo só com rascunhos (correção mockada)
 
@@ -33,10 +33,10 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 
 ## 5. Classificação (`classificacao`)
 
-- [ ] 5.1 Serviço de ELO global (`K=24`) e por critério (`K=8`), inicial 1200 e provisório nas 5 primeiras; verificação: testes unitários de vitória do azarão, empate, anulação e critério independente
-- [ ] 5.2 Aplicação transacional do ELO ao finalizar a partida com snapshot em `elo_historico`, ignorando `ERROR`/`CANCELLED`/suspeitas; verificação: IT confere antes/depois e a ausência de mudança nos caminhos inválidos
+- [x] 5.1 Serviço de ELO global (`K=24`) e por critério (`K=8`), inicial 1200 e provisório nas 5 primeiras; verificação: testes unitários de vitória do azarão, empate, anulação e critério independente
+- [x] 5.2 Aplicação transacional do ELO ao finalizar a partida com snapshot em `elo_historico`, ignorando `ERROR`/`CANCELLED`/suspeitas; verificação: IT confere antes/depois e a ausência de mudança nos caminhos inválidos
 - [ ] 5.3 Histórico do jogador e `GET /api/leaderboard?modalidade=`; verificação: IT lista partidas com deltas e o ranking respeita a marcação provisória
-- [ ] 5.4 Anti-cópia v1 por Jaccard de 5-grams entre os textos do duelo, marcando suspeita sem mexer em rating; verificação: testes unitários com textos idênticos, parecidos e distintos
+- [x] 5.4 Anti-cópia v1 por Jaccard de 5-grams entre os textos do duelo, marcando suspeita sem mexer em rating; verificação: testes unitários com textos idênticos, parecidos e distintos
 
 ## 6. Matchmaking (`pareamento`)
 

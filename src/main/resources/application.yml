@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: redacao-arena
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/redacao_arena}
+    username: ${DB_USERNAME:redacao}
+    password: ${DB_PASSWORD:redacao}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  metrics:
+    tags:
+      application: redacao-arena
+
+redacao:
+  duel:
+    writing-duration-enem: ${DUEL_DURATION_ENEM:30m}
+    writing-duration-default: ${DUEL_DURATION_DEFAULT:30m}
+    submit-grace: 2s
+    room-code-length: 6
+  correction:
+    worker-delay-ms: ${CORRECTION_WORKER_DELAY_MS:1500}
+    max-attempts: ${CORRECTION_MAX_ATTEMPTS:3}
+    total-budget: 60s
+    provider-timeout: ${CORRECTION_PROVIDER_TIMEOUT:20s}
+  providers:
+    - id: simulado
+      name: Simulado (demo/teste)
+      model: simulado-local
+      enabled: ${PROVIDER_SIMULADO_ENABLED:false}
+      mock: true
+    - id: gemini
+      name: Gemini
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.0-flash}
+    - id: openrouter
+      name: OpenRouter
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+      api-key: ${OPENROUTER_API_KEY:}
+      model: ${OPENROUTER_MODEL:openrouter/auto:free}
+    - id: groq
+      name: Groq
+      base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
+      api-key: ${GROQ_API_KEY:}
+      model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+
+resilience4j:
+  timelimiter:
+    instances:
+      provider:
+        timeoutDuration: 25s
+        cancelRunningFuture: true
+  circuitbreaker:
+    instances:
+      provider:
+        failureRateThreshold: 50
+        slidingWindowSize: 10
+        waitDurationInOpenState: 30s
+        permittedNumberOfCallsInHalfOpenState: 1
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level [%X{partidaId:-}] %logger{36} - %msg%n"

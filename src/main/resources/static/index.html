@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redação Arena</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Redação Arena</h1>
+    <div id="who" class="who" hidden>
+      <span id="who-nick"></span>
+      <button id="btn-logout" class="btn btn-ghost btn-small" type="button">Trocar jogador</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-login" class="card view" hidden>
+      <h2>Entrar na arena</h2>
+      <p class="muted">Escolha um apelido para começar. Ele ficará salvo neste navegador.</p>
+      <form id="login-form" class="row">
+        <input id="nickname" name="nickname" type="text" minlength="2" maxlength="40"
+               placeholder="Seu apelido" autocomplete="nickname" required>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+      </form>
+      <p id="login-error" class="error" hidden></p>
+      <p id="boot-error" class="error" hidden></p>
+    </section>
+
+    <section id="view-lobby" class="view" hidden>
+      <div class="lobby-bar card">
+        <label class="field">
+          <span>Modalidade</span>
+          <select id="modalidade"></select>
+        </label>
+        <button id="btn-refresh" class="btn" type="button">Atualizar</button>
+        <span id="queue-status" class="status-text"></span>
+        <div class="lobby-buttons">
+          <button id="btn-queue" class="btn btn-primary" type="button">Entrar na fila</button>
+          <button id="btn-leave-queue" class="btn btn-danger" type="button" hidden>Sair da fila</button>
+        </div>
+      </div>
+
+      <div class="lobby-actions">
+        <div class="card">
+          <h2>Sala privada</h2>
+          <button id="btn-create" class="btn btn-primary" type="button">Criar sala privada</button>
+          <form id="join-form" class="row join-row">
+            <input id="join-code" type="text" maxlength="12" placeholder="Código da sala"
+                   autocomplete="off" autocapitalize="characters" required>
+            <button class="btn" type="submit">Entrar</button>
+          </form>
+          <p class="muted small">Quem cria recebe um código para compartilhar com o oponente.</p>
+        </div>
+      </div>
+
+      <p id="lobby-msg" class="error" hidden></p>
+
+      <div class="lobby-grid">
+        <section class="card">
+          <h2>Meu rating</h2>
+          <div id="rating-box" class="box"></div>
+        </section>
+        <section class="card">
+          <h2>Leaderboard — top 10</h2>
+          <div id="leaderboard-box" class="box"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-duel" class="view" hidden>
+      <p id="duel-msg" class="error" hidden></p>
+
+      <section id="duel-loading" class="card panel" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="muted">Carregando partida...</p>
+      </section>
+
+      <section id="duel-waiting" class="card panel" hidden>
+        <h2>Aguardando oponente</h2>
+        <p class="muted">Compartilhe o código da sala com seu oponente:</p>
+        <div id="room-code-big" class="room-code"></div>
+        <p class="status-text">A partida começa assim que o oponente entrar.</p>
+        <button id="btn-leave-waiting" class="btn btn-danger" type="button">Desistir</button>
+      </section>
+
+      <section id="duel-writing" class="panel" hidden>
+        <article class="card">
+          <h2 id="tema-titulo"></h2>
+          <p id="tema-enunciado" class="enunciado"></p>
+          <details id="tema-textos-wrap" class="textos-wrap">
+            <summary>Textos de apoio</summary>
+            <div id="tema-textos" class="textos"></div>
+          </details>
+        </article>
+
+        <article class="card">
+          <div class="writing-meta">
+            <span id="countdown" class="countdown"></span>
+            <span id="line-count" class="status-text"></span>
+          </div>
+          <div id="participants-status" class="participants"></div>
+          <textarea id="editor" class="editor" spellcheck="true"
+                    placeholder="Escreva sua redação aqui..."></textarea>
+          <div class="writing-actions">
+            <button id="btn-submit" class="btn btn-primary" type="button">Enviar redação</button>
+            <button id="btn-leave" class="btn btn-danger" type="button">Desistir</button>
+            <span id="save-status" class="status-text"></span>
+          </div>
+        </article>
+      </section>
+
+      <section id="duel-correcting" class="card panel" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Corrigindo...</h2>
+        <p class="muted">Aguarde enquanto as redações são avaliadas.</p>
+        <div id="correcting-participants" class="participants"></div>
+      </section>
+
+      <section id="duel-cancelled" class="card panel" hidden>
+        <h2 id="cancelled-title">Partida cancelada</h2>
+        <p id="cancelled-reason" class="muted"></p>
+        <button id="btn-back-cancelled" class="btn btn-primary" type="button">Voltar ao lobby</button>
+      </section>
+
+      <section id="duel-error" class="card panel" hidden>
+        <h2>Correção indisponível</h2>
+        <p id="error-reason" class="muted">A correção desta partida não pôde ser concluída.</p>
+        <button id="btn-back-error" class="btn btn-primary" type="button">Voltar ao lobby</button>
+      </section>
+
+      <section id="duel-finished" class="panel" hidden>
+        <div id="finished-banner" class="banner"></div>
+        <div id="finished-results" class="results"></div>
+        <div class="finished-actions">
+          <button id="btn-back-finished" class="btn btn-primary" type="button">Voltar ao lobby</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

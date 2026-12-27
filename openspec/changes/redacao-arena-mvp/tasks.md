@@ -20,16 +20,16 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 
 - [x] 3.1 `PATCH draft` com salvamento do rascunho e contagem de linhas no servidor; verificação: IT persiste rascunho e snapshot após reconexão mostra o mesmo texto
 - [x] 3.2 Snapshot `GET /api/duels/{id}` completo e suficiente para reconstruir o estado sem eventos WS; verificação: teste do snapshot em cada estado da partida
-- [ ] 3.3 Eventos STOMP por duelo (`DuelMatched`, `OpponentSubmitted`, `CorrectionStarted`, `DuelFinished`, `DuelCancelled`); verificação: IT com dois clientes WS recebe a sequência esperada sem vazar texto/nota antes da hora
+- [x] 3.3 Eventos STOMP por duelo (`DuelMatched`, `OpponentSubmitted`, `CorrectionStarted`, `DuelFinished`, `DuelCancelled`); verificação: IT com dois clientes WS recebe a sequência esperada sem vazar texto/nota antes da hora
 - [ ] 3.4 Front mínimo: lobby de sala, editor com timer e tela de resultado; verificação: roteiro manual em dois navegadores completa um duelo só com rascunhos (correção mockada)
 
 ## 4. Correção por IA (`correcao-ia`)
 
-- [ ] 4.1 `POST submit` idempotente (`Idempotency-Key`, unicidade por partida+jogador) respondendo `202` e enfileirando job; verificação: IT envia duas vezes com a mesma chave e mantém uma submissão e um job
-- [ ] 4.2 Worker de correção com `FOR UPDATE SKIP LOCKED`, orçamento de tentativas/backoff e registro de provedor/modelo/latência; verificação: IT com dois workers concorrentes processa cada job uma única vez
-- [ ] 4.3 Cliente OpenAI-compatible por provedor (Gemini/OpenRouter/Groq) com a cadeia de fallback e validação estrita do JSON de saída (DTO); verificação: testes de contrato com servidor mock — 429/5xx/timeout e JSON inválido avançam a cadeia, e nenhum deles vira nota zero
-- [ ] 4.4 Normalização do resultado na escala da banca (critérios, anulação, evidências) e gravação de `avaliacao`/`criterio_resultado`; verificação: fixtures do avaliador atual geram o mesmo resultado normalizado esperado
-- [ ] 4.5 Fechamento da partida só quando as duas correções terminam (revelação simultânea) e caminho de erro sem ELO; verificação: IT cobre revelação simultânea e esgotamento da cadeia marcando `ERROR` com ratings intactos
+- [x] 4.1 `POST submit` idempotente (`Idempotency-Key`, unicidade por partida+jogador) respondendo `202` e enfileirando job; verificação: IT envia duas vezes com a mesma chave e mantém uma submissão e um job
+- [x] 4.2 Worker de correção com `FOR UPDATE SKIP LOCKED`, orçamento de tentativas/backoff e registro de provedor/modelo/latência; verificação: IT com dois workers concorrentes processa cada job uma única vez
+- [x] 4.3 Cliente OpenAI-compatible por provedor (Gemini/OpenRouter/Groq) com a cadeia de fallback e validação estrita do JSON de saída (DTO); verificação: testes de contrato com servidor mock — 429/5xx/timeout e JSON inválido avançam a cadeia, e nenhum deles vira nota zero
+- [x] 4.4 Normalização do resultado na escala da banca (critérios, anulação, evidências) e gravação de `avaliacao`/`criterio_resultado`; verificação: fixtures do avaliador atual geram o mesmo resultado normalizado esperado
+- [x] 4.5 Fechamento da partida só quando as duas correções terminam (revelação simultânea) e caminho de erro sem ELO; verificação: IT cobre revelação simultânea e esgotamento da cadeia marcando `ERROR` com ratings intactos
 
 ## 5. Classificação (`classificacao`)
 
@@ -40,9 +40,9 @@ Cada tarefa declara como verificar o feito (teste, comando ou comportamento obse
 
 ## 6. Matchmaking (`pareamento`)
 
-- [ ] 6.1 Endpoints de entrada/saída da fila com heartbeat e expurgo de entradas velhas; verificação: IT entra, sai e confirma ausência de pareamento; entrada sem heartbeat some após o limite
-- [ ] 6.2 Pareamento atômico em Lua (sorted set por modalidade, janela ±100 expandindo ~10s até ±400); verificação: IT concorrente com N jogadores garante exatamente uma partida por jogador
-- [ ] 6.3 Criação da partida a partir do pareamento com tema único sorteado e evento `DuelMatched` para os dois; verificação: IT em dois jogadores completa o fluxo da fila até `WRITING`
+- [x] 6.1 Endpoints de entrada/saída da fila com heartbeat e expurgo de entradas velhas; verificação: IT entra, sai e confirma ausência de pareamento; entrada sem heartbeat some após o limite
+- [x] 6.2 Pareamento atômico em Lua (sorted set por modalidade, janela ±100 expandindo ~10s até ±400); verificação: IT concorrente com N jogadores garante exatamente uma partida por jogador
+- [x] 6.3 Criação da partida a partir do pareamento com tema único sorteado e evento `DuelMatched` para os dois; verificação: IT em dois jogadores completa o fluxo da fila até `WRITING`
 
 ## 7. Fechamento do MVP
 

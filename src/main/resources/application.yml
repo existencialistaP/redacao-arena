@@ -47,6 +47,11 @@ redacao:
       model: simulado-local
       enabled: ${PROVIDER_SIMULADO_ENABLED:false}
       mock: true
+    - id: commandcode
+      name: Command Code
+      base-url: ${COMMANDCODE_BASE_URL:https://api.commandcode.ai/provider/v1}
+      api-key: ${COMMANDCODE_API_KEY:}
+      model: ${COMMANDCODE_MODEL:deepseek/deepseek-v4.1-flash}
     - id: gemini
       name: Gemini
       base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}

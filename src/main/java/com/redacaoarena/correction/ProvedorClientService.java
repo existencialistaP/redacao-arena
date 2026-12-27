@@ -120,10 +120,14 @@ public class ProvedorClientService {
             mensagens.add(Map.of("role", "user", "content", promptUsuario));
             corpo.put("messages", mensagens);
 
-            String bruto = cliente.post()
+            var requisicao = cliente.post()
                 .uri("/chat/completions")
                 .header("Authorization", "Bearer " + (provedor.getApiKey() == null ? "" : provedor.getApiKey()))
-                .contentType(MediaType.APPLICATION_JSON)
+                .contentType(MediaType.APPLICATION_JSON);
+            if ("commandcode".equals(provedorId)) {
+                requisicao = requisicao.header("CommandCode-Session-Id", java.util.UUID.randomUUID().toString());
+            }
+            String bruto = requisicao
                 .body(corpo)
                 .retrieve()
                 .body(String.class);
